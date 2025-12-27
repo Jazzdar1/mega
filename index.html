@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAR MEGA DIRECTORY 2025</title>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card-bg: #151b2b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6; /* Blue */
+            --brand: #f59e0b;  /* Gold/Orange for DAR */
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        body { background-color: var(--bg); color: var(--text-main); line-height: 1.5; padding-bottom: 5rem; }
+
+        /* Header Area */
+        header { 
+            background: linear-gradient(to bottom, #0f172a, #0b0f19); 
+            padding: 3rem 1rem; 
+            text-align: center; 
+            border-bottom: 1px solid var(--border); 
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* DAR LOGO STYLES */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--brand);
+            color: #000;
+            font-weight: 900;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+            transform: rotate(-5deg);
+        }
+
+        .logo-text {
+            text-align: left;
+        }
+
+        h1 { 
+            font-size: 3rem; 
+            font-weight: 800; 
+            line-height: 1;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .brand-highlight {
+            color: var(--brand);
+            -webkit-text-fill-color: var(--brand);
+        }
+
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; margin-top: 0.5rem; letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem; }
+
+        /* Search */
+        .search-wrapper { max-width: 600px; margin: 2.5rem auto 0; position: relative; }
+        input[type="text"] {
+            width: 100%; padding: 1rem 1.5rem; border-radius: 12px; border: 2px solid var(--border);
+            background: #1e293b; color: white; font-size: 1.1rem; outline: none; transition: 0.3s;
+        }
+        input[type="text"]:focus { border-color: var(--brand); box-shadow: 0 0 25px rgba(245, 158, 11, 0.15); }
+
+        /* Navigation */
+        .category-nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 1rem; position: sticky; top: 0; background: rgba(11, 15, 25, 0.95); backdrop-filter: blur(10px); z-index: 100; border-bottom: 1px solid var(--border); }
+        .nav-btn { background: #1e293b; color: #cbd5e1; border: 1px solid var(--border); padding: 8px 16px; border-radius: 50px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
+        .nav-btn:hover { background: var(--brand); color: #000; border-color: var(--brand); }
+
+        /* Sections & Layout */
+        .section-title { 
+            max-width: 1400px; margin: 3rem auto 1.5rem; padding: 0 1.5rem; 
+            font-size: 1.5rem; border-left: 4px solid var(--brand); padding-left: 1rem; 
+            display: flex; justify-content: space-between; align-items: baseline; color: white;
+        }
+        .section-count { font-size: 0.9rem; color: var(--text-muted); font-weight: normal; font-family: monospace;}
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+
+        /* Cards */
+        .card { 
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; 
+            padding: 1.5rem; display: flex; flex-direction: column; transition: all 0.2s; 
+            text-decoration: none; color: inherit; position: relative; overflow: hidden;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--brand); background: #1c2538; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        
+        .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; color: white; }
+        .card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; flex-grow: 1; line-height: 1.6; }
+        
+        /* Badges */
+        .badge { font-size: 0.65rem; padding: 2px 8px; border-radius: 4px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge.dir { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); } /* Gold */
+        .badge.ai { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); } /* Green */
+        .badge.pdf { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); } /* Red */
+        .badge.img { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); } /* Blue */
+        .badge.dev { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); } /* Purple */
+
+        .stat-line { font-size: 0.8rem; color: var(--text-muted); display: flex; justify-content: space-between; margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        .stat-val { color: white; font-weight: 600; }
+
+        /* Footer */
+        footer { text-align: center; padding: 3rem; color: #475569; font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 4rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <div class="logo-icon">D</div>
+        <div class="logo-text">
+            <h1><span class="brand-highlight">DAR</span> MEGA</h1>
+            <h1>DIRECTORY</h1>
+        </div>
+    </div>
+    <p class="subtitle">The Ultimate 2025 Gateway • 10,000+ Tools Indexed</p>
+    
+    <div class="search-wrapper">
+        <input type="text" id="search" placeholder="Find tools (e.g., 'PDF Editor', 'AI', 'Video', 'Free')..." onkeyup="filterCards()">
+    </div>
+</header>
+
+<div class="category-nav">
+    <button class="nav-btn" onclick="scrollToSection('directories')">?? Aggregators (50k+)</button>
+    <button class="nav-btn" onclick="scrollToSection('suites')">?? Mega Suites</button>
+    <button class="nav-btn" onclick="scrollToSection('ai')">? Top AI</button>
+    <button class="nav-btn" onclick="scrollToSection('pdf')">?? PDF & Office</button>
+    <button class="nav-btn" onclick="scrollToSection('img')">??? Visuals</button>
+    <button class="nav-btn" onclick="scrollToSection('dev')">?? Privacy/Dev</button>
+</div>
+
+<h2 class="section-title" id="directories">The Gateways <span class="section-count">Source of 50,000+ Tools</span></h2>
+<div class="container">
+    <a href="https://www.futurepedia.io/" target="_blank" class="card">
+        <h3>Futurepedia <span class="badge dir">AI Directory</span></h3>
+        <p>The largest updated database of AI tools. Categories for everything from coding to writing.</p>
+        <div class="stat-line"><span>Index Size</span> <span class="stat-val">5,500+ Tools</span></div>
+    </a>
+    <a href="https://alternativeto.net/" target="_blank" class="card">
+        <h3>AlternativeTo <span class="badge dir">Software</span></h3>
+        <p>The ultimate list. Type "Adobe" and get 50 free alternatives ranked by user likes.</p>
+        <div class="stat-line"><span>Index Size</span> <span class="stat-val">100,000+ Apps</span></div>
+    </a>
+    <a href="https://theresanaiforthat.com/" target="_blank" class="card">
+        <h3>There's An AI For That <span class="badge dir">AI Search</span></h3>
+        <p>A massive timeline of AI tools. Perfect for finding niche tools for very specific tasks.</p>
+        <div class="stat-line"><span>Index Size</span> <span class="stat-val">12,000+ Tools</span></div>
+    </a>
+    <a href="https://github.com/sindresorhus/awesome" target="_blank" class="card">
+        <h3>GitHub Awesome Lists <span class="badge dir">Tech / Dev</span></h3>
+        <p>Curated lists of the best software for every category maintained by developers.</p>
+        <div class="stat-line"><span>Quality</span> <span class="stat-val">Vetted/High</span></div>
+    </a>
+    <a href="https://www.producthunt.com/" target="_blank" class="card">
+        <h3>Product Hunt <span class="badge dir">Launches</span></h3>
+        <p>See what software launched *today*. The place to find cutting-edge tools first.</p>
+        <div class="stat-line"><span>Update</span> <span class="stat-val">Daily</span></div>
+    </a>
+     <a href="https://sourceforge.net/" target="_blank" class="card">
+        <h3>SourceForge <span class="badge dir">Open Source</span></h3>
+        <p>The classic repository for free, open-source enterprise and utility software.</p>
+        <div class="stat-line"><span>Index Size</span> <span class="stat-val">500k+ Projects</span></div>
+    </a>
+</div>
+
+<h2 class="section-title" id="suites">The "Swiss Army" Suites <span class="section-count">100+ Tools Per Site</span></h2>
+<div class="container">
+    <a href="https://tinywow.com/" target="_blank" class="card">
+        <h3>TinyWow <span class="badge pdf">Utilities</span></h3>
+        <p>Huge collection of completely free tools. PDF, Video, Image, AI writing. No signup.</p>
+        <div class="stat-line"><span>Included</span> <span class="stat-val">200+ Tools</span></div>
+    </a>
+    <a href="https://123apps.com/" target="_blank" class="card">
+        <h3>123Apps <span class="badge img">Media</span></h3>
+        <p>Web-based video editor, audio cutter, PDF tools, and converters. Fast and clean.</p>
+        <div class="stat-line"><span>Included</span> <span class="stat-val">60+ Tools</span></div>
+    </a>
+    <a href="https://tools.pdf24.org/" target="_blank" class="card">
+        <h3>PDF24 Tools <span class="badge pdf">PDF Suite</span></h3>
+        <p>The "King" of free PDF tools. 100% free, no limits. Merge, split, edit, sign, protect.</p>
+        <div class="stat-line"><span>Included</span> <span class="stat-val">30+ Tools</span></div>
+    </a>
+    <a href="https://convertio.co/" target="_blank" class="card">
+        <h3>Convertio <span class="badge dev">Converter</span></h3>
+        <p>Converts literally anything to anything. Fonts, ebooks, CAD, etc.</p>
+        <div class="stat-line"><span>Formats</span> <span class="stat-val">300+ Types</span></div>
+    </a>
+</div>
+
+<h2 class="section-title" id="ai">Top AI (Analysis & Text)</h2>
+<div class="container">
+    <a href="https://notebooklm.google.com/" target="_blank" class="card">
+        <h3>NotebookLM <span class="badge ai">Google</span></h3>
+        <p>Upload 50 docs/PDFs and it becomes an expert. Generates audio podcasts of your data.</p>
+    </a>
+    <a href="https://chatgpt.com/" target="_blank" class="card">
+        <h3>ChatGPT <span class="badge ai">OpenAI</span></h3>
+        <p>The standard. Use GPT-4o for file analysis, data visualization, and coding help.</p>
+    </a>
+    <a href="https://claude.ai/" target="_blank" class="card">
+        <h3>Claude 3.5 <span class="badge ai">Anthropic</span></h3>
+        <p>Often considered better than ChatGPT for coding and human-like creative writing.</p>
+    </a>
+    <a href="https://perplexity.ai/" target="_blank" class="card">
+        <h3>Perplexity <span class="badge ai">Search</span></h3>
+        <p>Replaces Google. Browses the web and gives you a cited summary answer.</p>
+    </a>
+    <a href="https://typeset.io/" target="_blank" class="card">
+        <h3>SciSpace <span class="badge ai">Science</span></h3>
+        <p>Upload scientific papers. It explains formulas and tables in plain English.</p>
+    </a>
+    <a href="https://gamma.app/" target="_blank" class="card">
+        <h3>Gamma <span class="badge ai">Slides</span></h3>
+        <p>Type a topic, and it generates a full PowerPoint presentation with design.</p>
+    </a>
+</div>
+
+<h2 class="section-title" id="pdf">PDF, OCR & Text</h2>
+<div class="container">
+    <a href="https://www.pdfgear.com/" target="_blank" class="card">
+        <h3>PDFgear <span class="badge pdf">Software</span></h3>
+        <p>The best free desktop software (Mac/Win). Full editing, AI chat, no watermarks.</p>
+    </a>
+    <a href="https://www.ilovepdf.com/" target="_blank" class="card">
+        <h3>iLovePDF <span class="badge pdf">Web</span></h3>
+        <p>Fastest online tool for quick merges, splits, and compression.</p>
+    </a>
+    <a href="https://www.ocr2edit.com/" target="_blank" class="card">
+        <h3>OCR2Edit <span class="badge pdf">OCR</span></h3>
+        <p>Dedicated tool for converting scanned images/PDFs into editable Word text.</p>
+    </a>
+    <a href="https://hemingwayapp.com/" target="_blank" class="card">
+        <h3>Hemingway <span class="badge pdf">Writing</span></h3>
+        <p>Pastes your text and highlights complex sentences to help you write clearly.</p>
+    </a>
+    <a href="https://obsidian.md/" target="_blank" class="card">
+        <h3>Obsidian <span class="badge pdf">Notes</span></h3>
+        <p>Private, offline note-taking app that builds a "knowledge graph" of your ideas.</p>
+    </a>
+</div>
+
+<h2 class="section-title" id="img">Image, Upscale & Design</h2>
+<div class="container">
+    <a href="https://www.photopea.com/" target="_blank" class="card">
+        <h3>Photopea <span class="badge img">Editor</span></h3>
+        <p>A free clone of Photoshop in your browser. Opens .PSD files perfectly.</p>
+    </a>
+    <a href="https://www.upscayl.org/" target="_blank" class="card">
+        <h3>Upscayl <span class="badge img">Upscale</span></h3>
+        <p>Free open-source desktop software to turn blurry images into 4k HD using AI.</p>
+    </a>
+    <a href="https://cleanup.pictures/" target="_blank" class="card">
+        <h3>Cleanup.pics <span class="badge img">Eraser</span></h3>
+        <p>Remove people, text, or objects from photos instantly with AI inpainting.</p>
+    </a>
+    <a href="https://vectorizer.ai/" target="_blank" class="card">
+        <h3>Vectorizer.ai <span class="badge img">Vector</span></h3>
+        <p>Converts JPG/PNG logos into infinite-resolution SVG vectors.</p>
+    </a>
+    <a href="https://unsplash.com/" target="_blank" class="card">
+        <h3>Unsplash <span class="badge img">Stock</span></h3>
+        <p>The best source for high-quality, royalty-free stock photography.</p>
+    </a>
+</div>
+
+<h2 class="section-title" id="dev">Developer & Privacy (Open Source)</h2>
+<div class="container">
+    <a href="https://f-droid.org/" target="_blank" class="card">
+        <h3>F-Droid <span class="badge dev">Mobile</span></h3>
+        <p>Android app store containing ONLY free and open-source software (no trackers).</p>
+    </a>
+    <a href="https://github.com/Stirling-Tools/Stirling-PDF" target="_blank" class="card">
+        <h3>Stirling-PDF <span class="badge dev">Self-Host</span></h3>
+        <p>Host your own version of iLovePDF on your own server. Ultimate privacy.</p>
+    </a>
+    <a href="https://replit.com/" target="_blank" class="card">
+        <h3>Replit <span class="badge dev">Coding</span></h3>
+        <p>Code in any language in your browser. Includes AI coding assistant.</p>
+    </a>
+     <a href="https://jsoncrack.com/" target="_blank" class="card">
+        <h3>JSON Crack <span class="badge dev">Viz</span></h3>
+        <p>Paste messy code/data (JSON) and it turns it into a beautiful flowchart.</p>
+    </a>
+</div>
+
+<footer>
+    <p>DAR MEGA DIRECTORY © 2025 • Your Gateway to the Digital Ecosystem</p>
+</footer>
+
+<script>
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterCards() {
+        const input = document.getElementById('search');
+        const filter = input.value.toUpperCase();
+        const cards = document.getElementsByClassName('card');
+
+        for (let i = 0; i < cards.length; i++) {
+            const h3 = cards[i].getElementsByTagName("h3")[0];
+            const p = cards[i].getElementsByTagName("p")[0];
+            const badge = cards[i].getElementsByClassName("badge")[0];
+            const txtValue = h3.textContent + " " + p.textContent + " " + (badge ? badge.textContent : "");
+            
+            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                cards[i].style.display = "flex";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
